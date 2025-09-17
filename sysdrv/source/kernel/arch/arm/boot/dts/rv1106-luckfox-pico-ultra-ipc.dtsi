@@ -66,8 +66,10 @@
 
 			timing0: timing0 {
 				clock-frequency = <30000000>;
-				hactive = <720>;
-				vactive = <720>;
+				#hactive = <720>;
+				#vactive = <720>;
+				hactive = <480>;
+				vactive = <480>;
 				hback-porch = <44>;
 				hfront-porch = <46>;
 				vback-porch = <18>;
@@ -494,7 +496,8 @@
 	pinctrl-0 = <&uart1m1_xfer>;
 };
 &uart3 {
-	pinctrl-0 = <&uart3m0_xfer &uart3m1_xfer>;
+	// pinctrl-0 = <&uart3m0_xfer &uart3m1_xfer>;
+	pinctrl-0 = <&uart3m0_xfer>;
 };
 &uart4 {
 	pinctrl-0 = <&uart4m0_xfer &uart4m1_xfer>;

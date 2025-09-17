@@ -138,6 +138,12 @@
 	};
 };
 
+/**********uart**********/
+&uart3 {
+	status = "okay";
+};
+
+
 /**********SPI**********/
 &spi0 {
 	status = "disabled";
