@@ -33,6 +33,20 @@
 		BT,wake_host_irq = <&gpio1 RK_PA2 GPIO_ACTIVE_HIGH>;
 		status = "okay";
 	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio1_b0>;
+		status = "okay";
+
+		key_gpio1_b0_d: key-gpio1-b0-d {
+			label = "GPIO1_B0_d";
+			gpios = <&gpio1 RK_PB0 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_F1>;
+			debounce-interval = <100>;
+		};
+	};
 };
 
 /**********CRU**********/
@@ -101,6 +115,16 @@
 			rockchip,pins =
 				/* sdmmc0_det */
 				<3 RK_PA1 1 &pcfg_pull_down>;
+		};
+	};
+};
+
+
+/**********GPIO KEYS**********/
+&pinctrl {
+	gpio1-b0 {
+		gpio1_b0: gpio1-b0 {
+			rockchip,pins = <1 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 };
